@@ -5,7 +5,8 @@
     "author": "Ursula K. Le Guin",
     "year": 1969,
     "genre": "Science fiction",
-    "status": "reading"
+    "status": "reading",
+    "favorite": true
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "author": "Philip Pullman",
     "year": 2017,
     "genre": "Fantasy",
-    "status": "toread"
+    "status": "toread",
+    "favorite": true
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "author": "Nan Shepherd",
     "year": 1977,
     "genre": "Nature",
-    "status": "finished"
+    "status": "finished",
+    "favorite": true
   },
   {
     "id": 4,
@@ -29,7 +32,8 @@
     "author": "Ursula K. Le Guin",
     "year": 1968,
     "genre": "Fantasy",
-    "status": "finished"
+    "status": "finished",
+    "favorite": false
   },
   {
     "id": 5,
@@ -37,7 +41,8 @@
     "author": "Frank Herbert",
     "year": 1965,
     "genre": "Science fiction",
-    "status": "toread"
+    "status": "toread",
+    "favorite": false
   },
   {
     "id": 6,
@@ -45,7 +50,8 @@
     "author": "Jane Austen",
     "year": 1813,
     "genre": "Classics",
-    "status": "finished"
+    "status": "finished",
+    "favorite": true
   },
   {
     "id": 7,
@@ -53,7 +59,8 @@
     "author": "Mike Pondsmith",
     "genre": "Fantasy",
     "year": 2020,
-    "status": "reading"
+    "status": "reading",
+    "favorite": true
   },
   {
     "id": 8,
@@ -61,6 +68,7 @@
     "author": "George Orwell",
     "genre": "Science fiction",
     "year": 1949,
-    "status": "finished"
+    "status": "finished",
+    "favorite": false
   }
 ]

@@ -37,7 +37,14 @@ async function refresh() {
       const cover = span('book', '');
       cover.style.setProperty('--cover', colors[(book.id - 1) % colors.length]);
       const info = document.createElement('div');
-      info.append(span('title', book.title), span('meta', book.author + ' · ' + book.year));
+      info.append(
+        span('title', book.title),
+        span('meta', book.author + ' · ' + book.year),
+        span(
+          book.favorite ? 'favorite' : 'not-favorite',
+          book.favorite ? '★' : '☆'
+        )
+      );
       row.append(cover, info, span('genre', book.genre), span('badge ' + book.status, labels[book.status]));
       return row;
     }));

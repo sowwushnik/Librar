@@ -5,8 +5,24 @@ const temporary = new URL('../data/books.tmp', import.meta.url);
 let pending = Promise.resolve();
 
 export async function listBooks() {
-  const books = JSON.parse(await readFile(file, 'utf8'));
-  if (!Array.isArray(books)) throw new Error('Invalid library file');
+  let data;
+
+  try {
+    data = await readFile(file, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      await writeFile(file, '[]\n');
+      return [];
+    }
+    throw error;
+  }
+
+  const books = JSON.parse(data);
+
+  if (!Array.isArray(books)) {
+    throw new Error('Invalid library file');
+  }
+
   return books;
 }
 
