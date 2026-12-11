@@ -54,5 +54,13 @@
     "genre": "Fantasy",
     "year": 2020,
     "status": "reading"
+  },
+  {
+    "id": 8,
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "Science fiction",
+    "year": 1949,
+    "status": "finished"
   }
 ]
