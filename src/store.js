@@ -11,7 +11,6 @@ export async function listBooks() {
 }
 
 export function addBook(fields) {
-  // Queue the whole read-modify-write cycle so concurrent adds keep both books.
   const operation = pending.then(async () => {
     const books = await listBooks();
     const id = books.reduce((max, book) => Math.max(max, book.id), 0) + 1;
@@ -21,6 +20,6 @@ export function addBook(fields) {
     await rename(temporary, file);
     return book;
   });
-  pending = operation.catch(() => {});
+  pending = operation.catch(() => { });
   return operation;
 }

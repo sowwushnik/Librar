@@ -1,16 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Personal Library Tracker</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
-<body><header><a class="brand" href="/">▥ &nbsp; Personal Library Tracker</a><a href="/about">About</a></header>
-<main><div class="intro"><h1>My bookshelf</h1><button id="open">+ Add book</button></div>
-<section aria-label="Book catalog"><div class="toolbar"><h2>Collection <span id="count"></span></h2>
-<label>Genre <select id="filter"><option value="">All genres</option></select></label></div>
-<p id="notice" role="status"></p><ol id="books"></ol></section></main>
-<dialog><form id="form"><h2>Add a book</h2>
-<label>Title<input name="title" required maxlength="200" autofocus></label>
-<label>Author<input name="author" required maxlength="200"></label>
-<label>Publication year<input type="number" name="year" min="1" max="9999" required></label>
-<label>Genre<input name="genre" list="genres" required maxlength="200"></label><datalist id="genres"></datalist>
-<label>Reading status<select name="status"><option value="toread">To read</option><option value="reading">Reading</option><option value="finished">Finished</option></select></label>
-<p id="error" role="alert"></p><div class="actions"><button type="button" id="cancel">Cancel</button><button id="save">Save book</button></div>
-</form></dialog></body></html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Personal Library Tracker</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="/app.js"></script>
+</head>
+
+<body>
+    <header><a class="brand" href="/">▥ &nbsp; Personal Library Tracker</a><a href="/about">About</a></header>
+    <main>
+        <div class="intro">
+            <h1>My bookshelf</h1><button id="open">+ Add book</button>
+        </div>
+        <section aria-label="Book catalog">
+            <div class="toolbar">
+                <h2>Collection <span id="count"></span></h2>
+                <label>Genre <select id="filter">
+                        <option value="">All genres</option>
+                    </select></label>
+            </div>
+            <p id="notice" role="status"></p>
+            <ol id="books"></ol>
+        </section>
+    </main>
+    <dialog>
+        <form id="form">
+            <h2>Add a book</h2>
+            <label>Title<input name="title" required maxlength="200" autofocus></label>
+            <label>Author<input name="author" required maxlength="200"></label>
+            <label>Publication year<input type="number" name="year" min="1" max="9999" required></label>
+            <label>Genre<input name="genre" list="genres" required maxlength="200"></label><datalist
+                id="genres"></datalist>
+            <label>Reading status<select name="status">
+                    <option value="toread">To read</option>
+                    <option value="reading">Reading</option>
+                    <option value="finished">Finished</option>
+                </select></label>
+            <p id="error" role="alert"></p>
+            <div class="actions"><button type="button" id="cancel">Cancel</button><button id="save">Save book</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+
+</html>

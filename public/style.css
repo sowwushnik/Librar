@@ -1,35 +1,235 @@
-* { box-sizing: border-box }
-:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #252d28; background: #faf8f1 }
-body { margin: 0 }
-header { background: #243f34; color: #fffdf3; padding: 17px max(5vw, calc((100vw - 1040px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 1rem }
-a { color: inherit }
-header a { text-decoration: none }
-.brand, h1, h2, .title { font-family: Georgia, serif }
-.brand { font-size: 1.3rem }
-main { max-width: 1100px; margin: 48px auto; padding: 0 30px }
-.intro,.toolbar,.actions { display: flex; align-items: center; justify-content: space-between; gap: 14px }
-.intro { padding-bottom: 22px; border-bottom: 2px solid #334c3c }
-h1 { font-size: clamp(2.5rem,6vw,4.6rem); font-weight: 400; letter-spacing: -.05em; line-height: 1.1; margin: 0 }
-h2 { font-weight: 400; font-size: 1.6rem; margin: 0 }
-button, select, input { font: inherit; border-radius: 5px }
-button { cursor: pointer; background: #2a4839; color: white; padding: 9px 15px; border: 1px solid #2a4839 }
-button:disabled { opacity: .55 }
-select, input { border: 1px solid #a7aa9a; padding: 7px 9px; background: #fffdf7; color: inherit }
-.toolbar { margin: 22px 0 8px }
-.toolbar label, #count, .meta, .genre { font-size: .86rem; color: #4a544b }
-.toolbar select { margin-left: 5px }
-#books { list-style: none; margin: 0; padding: 0 }
-#books li { display: grid; grid-template-columns: 30px minmax(0,1fr) 17% 90px; gap: 17px; align-items: center; padding: 12px 4px; border-bottom: 1px solid #d4d4c6 }
-.book { width: 28px; height: 38px; border-radius: 2px 4px 4px 2px; background: linear-gradient(90deg,#0002 12%,transparent 12% 20%,#fff5 20% 23%,transparent 23%),var(--cover); border-bottom: 3px double #fffb }
-.title { display: block; font-size: 1.17rem; overflow-wrap: anywhere }
-.badge { font-size: .76rem; padding: 3px 10px; border-radius: 20px; text-align: center; background: #e7e3db }
-.reading { color: #654513; background: #f4e6c9 }
-.finished { color: #2d523c; background: #e0eadd }
-dialog { width: min(420px,93vw); border: 1px solid #b4b6a7; border-radius: 8px; background: #faf8f1; color: inherit; padding: 26px }
-dialog::backdrop { background: #162e2599 }
-form label { display: grid; gap: 3px; margin: 10px 0; font-size: .9rem }
-#cancel { background: transparent; color: #273c2e }
-.actions { justify-content: flex-end }
-#error { color: #983b29 }
-#notice:empty,#error:empty { display: none }
-@media(max-width:600px) { main { padding: 0 16px; margin: 28px auto } #books li { grid-template-columns: 22px 1fr auto; gap: 10px } .book { width: 21px } .genre { grid-column: 2; grid-row: 2 } .badge { grid-column: 3; grid-row: 1 } .toolbar { flex-wrap: wrap } }
+* {
+    box-sizing: border-box
+}
+
+:root {
+    color-scheme: light;
+    font: 16px/1.5 system-ui, sans-serif;
+    color: #252d28;
+    background: #faf8f1
+}
+
+body {
+    margin: 0
+}
+
+header {
+    background: #243f34;
+    color: #fffdf3;
+    padding: 17px max(5vw, calc((100vw - 1040px)/2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem
+}
+
+a {
+    color: inherit
+}
+
+header a {
+    text-decoration: none
+}
+
+.brand,
+h1,
+h2,
+.title {
+    font-family: Georgia, serif
+}
+
+.brand {
+    font-size: 1.3rem
+}
+
+main {
+    max-width: 1100px;
+    margin: 48px auto;
+    padding: 0 30px
+}
+
+.intro,
+.toolbar,
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px
+}
+
+.intro {
+    padding-bottom: 22px;
+    border-bottom: 2px solid #334c3c
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    font-weight: 400;
+    letter-spacing: -.05em;
+    line-height: 1.1;
+    margin: 0
+}
+
+h2 {
+    font-weight: 400;
+    font-size: 1.6rem;
+    margin: 0
+}
+
+button,
+select,
+input {
+    font: inherit;
+    border-radius: 5px
+}
+
+button {
+    cursor: pointer;
+    background: #2a4839;
+    color: white;
+    padding: 9px 15px;
+    border: 1px solid #2a4839
+}
+
+button:disabled {
+    opacity: .55
+}
+
+select,
+input {
+    border: 1px solid #a7aa9a;
+    padding: 7px 9px;
+    background: #fffdf7;
+    color: inherit
+}
+
+.toolbar {
+    margin: 22px 0 8px
+}
+
+.toolbar label,
+#count,
+.meta,
+.genre {
+    font-size: .86rem;
+    color: #4a544b
+}
+
+.toolbar select {
+    margin-left: 5px
+}
+
+#books {
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+#books li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 17% 90px;
+    gap: 17px;
+    align-items: center;
+    padding: 12px 4px;
+    border-bottom: 1px solid #d4d4c6
+}
+
+.book {
+    width: 28px;
+    height: 38px;
+    border-radius: 2px 4px 4px 2px;
+    background: linear-gradient(90deg, #0002 12%, transparent 12% 20%, #fff5 20% 23%, transparent 23%), var(--cover);
+    border-bottom: 3px double #fffb
+}
+
+.title {
+    display: block;
+    font-size: 1.17rem;
+    overflow-wrap: anywhere
+}
+
+.badge {
+    font-size: .76rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-align: center;
+    background: #e7e3db
+}
+
+.reading {
+    color: #654513;
+    background: #f4e6c9
+}
+
+.finished {
+    color: #2d523c;
+    background: #e0eadd
+}
+
+dialog {
+    width: min(420px, 93vw);
+    border: 1px solid #b4b6a7;
+    border-radius: 8px;
+    background: #faf8f1;
+    color: inherit;
+    padding: 26px
+}
+
+dialog::backdrop {
+    background: #162e2599
+}
+
+form label {
+    display: grid;
+    gap: 3px;
+    margin: 10px 0;
+    font-size: .9rem
+}
+
+#cancel {
+    background: transparent;
+    color: #273c2e
+}
+
+.actions {
+    justify-content: flex-end
+}
+
+#error {
+    color: #983b29
+}
+
+#notice:empty,
+#error:empty {
+    display: none
+}
+
+@media(max-width:600px) {
+    main {
+        padding: 0 16px;
+        margin: 28px auto
+    }
+
+    #books li {
+        grid-template-columns: 22px 1fr auto;
+        gap: 10px
+    }
+
+    .book {
+        width: 21px
+    }
+
+    .genre {
+        grid-column: 2;
+        grid-row: 2
+    }
+
+    .badge {
+        grid-column: 3;
+        grid-row: 1
+    }
+
+    .toolbar {
+        flex-wrap: wrap
+    }
+}

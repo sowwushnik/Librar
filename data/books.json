@@ -46,5 +46,13 @@
     "year": 1813,
     "genre": "Classics",
     "status": "finished"
+  },
+  {
+    "id": 7,
+    "title": "Cyberpunk RED",
+    "author": "Mike Pondsmith",
+    "genre": "Fantasy",
+    "year": 2020,
+    "status": "reading"
   }
 ]
