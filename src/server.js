@@ -16,7 +16,13 @@ async function route(req, res) {
   const asset = assets.get(pathname);
   const collection = pathname === '/api/books';
   const detail = /^\/api\/books\/(\d+)$/.exec(pathname);
-  if (!asset && !collection && !detail) throw new HttpError(404, 'Route not found.');
+  if (!asset && !collection && !detail) {
+    if (pathname.startsWith('/api')) {
+      throw new HttpError(404, 'Route not found.');
+    }
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end('<h1>404 - Not Found</h1><p>The requested page does not exist.</p>');
+  }
   const allowed = collection ? ['GET', 'POST'] : ['GET'];
   if (!allowed.includes(req.method)) {
     res.setHeader('Allow', allowed.join(', '));
