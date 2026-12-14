@@ -25,7 +25,8 @@ async function refresh() {
   const query = new URLSearchParams();
   if (filter.value) query.set('genre', filter.value);
   try {
-    const books = await api('/api/books?' + query);
+    const url = query.toString() ? '/api/books?' + query : '/api/books';
+    const books = await api(url);
     if (version !== latest) return;
     if (!filter.value) {
       const genres = [...new Set(books.map(book => book.genre))].sort();

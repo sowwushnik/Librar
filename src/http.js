@@ -44,5 +44,13 @@ export async function readBook(req) {
   if (!['toread', 'reading', 'finished'].includes(value.status)) {
     throw new HttpError(400, 'Status must be toread, reading or finished.');
   }
-  return { ...fields, year: value.year, status: value.status };
+  if (value.favorite !== undefined && typeof value.favorite !== 'boolean') {
+    throw new HttpError(400, 'Favorite must be true or false.');
+  }
+  return {
+    ...fields,
+    year: value.year,
+    status: value.status,
+    favorite: value.favorite ?? false
+  };
 }

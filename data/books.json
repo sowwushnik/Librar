@@ -15,7 +15,7 @@
     "year": 2017,
     "genre": "Fantasy",
     "status": "toread",
-    "favorite": true
+    "favorite": false
   },
   {
     "id": 3,
@@ -33,7 +33,7 @@
     "year": 1968,
     "genre": "Fantasy",
     "status": "finished",
-    "favorite": false
+    "favorite": true
   },
   {
     "id": 5,
@@ -51,24 +51,24 @@
     "year": 1813,
     "genre": "Classics",
     "status": "finished",
-    "favorite": true
+    "favorite": false
   },
   {
     "id": 7,
-    "title": "Cyberpunk RED",
-    "author": "Mike Pondsmith",
+    "title": "The Hobbit",
+    "author": "J. R. R. Tolkien",
+    "year": 1937,
     "genre": "Fantasy",
-    "year": 2020,
-    "status": "reading",
+    "status": "finished",
     "favorite": true
   },
   {
     "id": 8,
-    "title": "1984",
-    "author": "George Orwell",
-    "genre": "Science fiction",
-    "year": 1949,
-    "status": "finished",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "year": 2018,
+    "genre": "Non-fiction",
+    "status": "reading",
     "favorite": false
   }
 ]
