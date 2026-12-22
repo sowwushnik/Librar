@@ -70,5 +70,14 @@
     "genre": "Non-fiction",
     "status": "reading",
     "favorite": false
+  },
+  {
+    "id": 9,
+    "title": "Man's Search for Meaning",
+    "author": "Victor Frankl",
+    "genre": "Non-Fiction",
+    "year": 1946,
+    "status": "reading",
+    "favorite": true
   }
 ]
