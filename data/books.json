@@ -72,12 +72,111 @@
     "favorite": false
   },
   {
-    "id": 9,
-    "title": "Man's Search for Meaning",
-    "author": "Victor Frankl",
-    "genre": "Non-Fiction",
-    "year": 1946,
+    "title": "1984",
+    "author": "George Orwell",
+    "year": 1949,
+    "genre": "Dystopian",
+    "status": "finished",
+    "favorite": false,
+    "id": 9
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "year": 1960,
+    "genre": "Classics",
+    "status": "toread",
+    "favorite": false,
+    "id": 10
+  },
+  {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "year": 1925,
+    "genre": "Classics",
     "status": "reading",
-    "favorite": true
+    "favorite": false,
+    "id": 11
+  },
+  {
+    "title": "The Name of the Wind",
+    "author": "Patrick Rothfuss",
+    "year": 2007,
+    "genre": "Fantasy",
+    "status": "toread",
+    "favorite": true,
+    "id": 12
+  },
+  {
+    "title": "The Martian",
+    "author": "Andy Weir",
+    "year": 2011,
+    "genre": "Science fiction",
+    "status": "finished",
+    "favorite": false,
+    "id": 13
+  },
+  {
+    "title": "Educated",
+    "author": "Tara Westover",
+    "year": 2018,
+    "genre": "Memoir",
+    "status": "reading",
+    "favorite": false,
+    "id": 14
+  },
+  {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "year": 2011,
+    "genre": "Non-fiction",
+    "status": "toread",
+    "favorite": true,
+    "id": 15
+  },
+  {
+    "title": "The Silent Patient",
+    "author": "Alex Michaelides",
+    "year": 2019,
+    "genre": "Thriller",
+    "status": "finished",
+    "favorite": false,
+    "id": 16
+  },
+  {
+    "title": "Never Let Me Go",
+    "author": "Kazuo Ishiguro",
+    "year": 2005,
+    "genre": "Science fiction",
+    "status": "toread",
+    "favorite": false,
+    "id": 17
+  },
+  {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "year": 1988,
+    "genre": "Fiction",
+    "status": "finished",
+    "favorite": true,
+    "id": 18
+  },
+  {
+    "title": "Circe",
+    "author": "Madeline Miller",
+    "year": 2018,
+    "genre": "Fantasy",
+    "status": "reading",
+    "favorite": false,
+    "id": 19
+  },
+  {
+    "title": "The Road",
+    "author": "Cormac McCarthy",
+    "year": 2006,
+    "genre": "Dystopian",
+    "status": "toread",
+    "favorite": false,
+    "id": 20
   }
 ]
