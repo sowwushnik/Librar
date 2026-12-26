@@ -2,7 +2,7 @@ const el = id => document.getElementById(id);
 const labels = { toread: 'To read', reading: 'Reading', finished: 'Finished' };
 const shelves = [{key:'reading',title:'Currently reading'},{key:'toread',title:'To read'},{key:'finished',title:'Finished'}];
 const colors = ['#485f75','#885640','#697454','#986a46','#5c716c','#866574'];
-let activeShelf='all', favoritesOnly=false, currentPage=1, totalPages=1, editingId=null, currentBooks=[];
+let activeShelf='all', favoritesOnly=false, currentPage=1, totalPages=1, editingId=null, currentBooks=[], slideDirection='';
 
 async function api(path, options={}) {
   const response = await fetch(path, options);
@@ -12,13 +12,13 @@ async function api(path, options={}) {
   return data;
 }
 function span(className, text) { const node=document.createElement('span'); node.className=className; node.textContent=text; return node; }
-function queryString() {
+function queryString(page = 1, limit = 100) {
   const params=new URLSearchParams();
   if(el('search').value.trim()) params.set('search',el('search').value.trim());
   if(el('filter').value) params.set('genre',el('filter').value);
   if(activeShelf!=='all') params.set('status',activeShelf);
   params.set('sort',el('sort').value); params.set('order',el('order').value);
-  params.set('page',currentPage); params.set('limit',el('limit').value);
+  params.set('page',page); params.set('limit',limit);
   return params.toString();
 }
 function createBookCard(book,index) {
@@ -29,31 +29,121 @@ function createBookCard(book,index) {
   card.append(top,span('title',book.title),span('meta',`${book.author} · ${book.year}`));
   card.addEventListener('click',()=>openDetails(book.id)); return card;
 }
+function buildShelfRow(books, extraClass = '') {
+  const row = document.createElement('div');
+  row.className = 'shelf-row' + (extraClass ? ' ' + extraClass : '');
+  if (books.length) row.append(...books.map(createBookCard));
+  else {
+    const empty = document.createElement('p');
+    empty.className = 'shelf-empty';
+    empty.textContent = 'No books on this shelf.';
+    row.append(empty);
+  }
+  return row;
+}
+function createShelfSection(shelf, books, rowClass = '') {
+  const section = document.createElement('section');
+  section.className = 'shelf';
+  section.dataset.shelf = shelf.key;
+  const header = document.createElement('div');
+  header.className = 'shelf-header';
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'shelf-title-wrap';
+  const heading = document.createElement('h3');
+  heading.className = 'shelf-title';
+  heading.textContent = shelf.title;
+  titleWrap.append(heading, span('badge ' + shelf.key, labels[shelf.key]));
+  header.append(titleWrap, span('shelf-count', `${books.length} books`));
+  const viewport = document.createElement('div');
+  viewport.className = 'shelf-viewport';
+  const row = buildShelfRow(books, rowClass);
+  if (rowClass) {
+    row.addEventListener('animationend', () => {
+      row.classList.remove('is-sliding', 'slide-next', 'slide-prev');
+    }, { once: true });
+  }
+  viewport.append(row);
+  const ledge = document.createElement('div');
+  ledge.className = 'shelf-ledge';
+  section.append(header, viewport, ledge);
+  return section;
+}
 function render() {
-  const visible=favoritesOnly?currentBooks.filter(b=>b.favorite):currentBooks;
-  const sections=(activeShelf==='all'?shelves:shelves.filter(s=>s.key===activeShelf)).map(shelf=>{
-    const section=document.createElement('section'); section.className='shelf';
-    const header=document.createElement('div'); header.className='shelf-header';
-    const titleWrap=document.createElement('div'); titleWrap.className='shelf-title-wrap';
-    const heading=document.createElement('h3'); heading.className='shelf-title'; heading.textContent=shelf.title;
-    titleWrap.append(heading,span('badge '+shelf.key,labels[shelf.key]));
-    header.append(titleWrap,span('shelf-count',`${visible.filter(b=>b.status===shelf.key).length} books`));
-    const row=document.createElement('div'); row.className='shelf-row';
-    const books=visible.filter(b=>b.status===shelf.key);
-    if(books.length) row.append(...books.map(createBookCard));
-    else { const empty=document.createElement('p'); empty.className='shelf-empty'; empty.textContent='No books on this shelf.'; row.append(empty); }
-    const ledge=document.createElement('div'); ledge.className='shelf-ledge'; section.append(header,row,ledge); return section;
-  });
-  el('shelves').replaceChildren(...sections);
-  el('count').textContent=`(${visible.length} on this page)`;
-  el('notice').textContent=visible.length?'':'No books match the selected filters.';
-  el('page-info').textContent=`Page ${currentPage} of ${Math.max(totalPages,1)}`;
-  el('previous').disabled=currentPage<=1; el('next').disabled=currentPage>=totalPages;
+  const perShelfLimit = Math.max(1, Number(el('limit').value) || 6);
+  const visible = favoritesOnly ? currentBooks.filter(b => b.favorite) : currentBooks;
+  const targetShelves = activeShelf === 'all' ? shelves : shelves.filter(s => s.key === activeShelf);
+  const shelfGroups = targetShelves.map(shelf => ({
+    ...shelf,
+    all: visible.filter(b => b.status === shelf.key)
+  }));
+
+  totalPages = Math.max(1, ...shelfGroups.map(g => Math.ceil(g.all.length / perShelfLimit)));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * perShelfLimit;
+  const nonEmptyShelves = shelfGroups
+    .map(g => ({ ...g, books: g.all.slice(start, start + perShelfLimit) }))
+    .filter(g => g.books.length > 0);
+
+  const container = el('shelves');
+  const existingByKey = new Map(
+    [...container.querySelectorAll('.shelf')].map(node => [node.dataset.shelf, node])
+  );
+
+  if (slideDirection && existingByKey.size > 0) {
+    const keepKeys = new Set(nonEmptyShelves.map(s => s.key));
+    for (const [key, node] of existingByKey) {
+      if (!keepKeys.has(key)) node.remove();
+    }
+
+    nonEmptyShelves.forEach((shelf, index) => {
+      const existing = existingByKey.get(shelf.key);
+      if (!existing) {
+        const created = createShelfSection(shelf, shelf.books, `no-pop slide-${slideDirection}`);
+        const refNode = container.children[index] || null;
+        container.insertBefore(created, refNode);
+        return;
+      }
+      existing.querySelector('.shelf-count').textContent = `${shelf.books.length} books`;
+      const viewport = existing.querySelector('.shelf-viewport');
+      viewport.querySelectorAll('.is-leaving').forEach(node => node.remove());
+      const oldRow = viewport.querySelector('.shelf-row');
+      if (oldRow) {
+        oldRow.classList.remove('slide-next', 'slide-prev');
+        oldRow.classList.add('no-pop', 'is-leaving', `leave-${slideDirection}`);
+        const removeOld = () => oldRow.remove();
+        oldRow.addEventListener('animationend', removeOld, { once: true });
+        setTimeout(removeOld, 450);
+      }
+      const newRow = buildShelfRow(shelf.books, `no-pop slide-${slideDirection}`);
+      newRow.addEventListener('animationend', () => {
+        newRow.classList.remove('slide-next', 'slide-prev');
+      }, { once: true });
+      viewport.append(newRow);
+    });
+  } else {
+    container.replaceChildren(
+      ...nonEmptyShelves.map(shelf => createShelfSection(shelf, shelf.books))
+    );
+  }
+
+  const shownCount = nonEmptyShelves.reduce((sum, g) => sum + g.books.length, 0);
+  slideDirection = '';
+  el('count').textContent = `(${shownCount} on this page)`;
+  el('notice').textContent = shownCount ? '' : 'No books match the selected filters.';
+  el('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+  el('previous').disabled = currentPage <= 1;
+  el('next').disabled = currentPage >= totalPages;
 }
 async function refresh() {
   try {
-    const result=await api('/api/books?'+queryString());
-    currentBooks=result.data; totalPages=result.pagination.totalPages;
+    const first = await api('/api/books?' + queryString(1, 100));
+    let allBooks = first.data;
+    for (let p = 2; p <= first.pagination.totalPages; p++) {
+      const next = await api('/api/books?' + queryString(p, 100));
+      allBooks = allBooks.concat(next.data);
+    }
+    currentBooks = allBooks;
     const genres=[...new Set((await api('/api/books?limit=100')).data.map(b=>b.genre))].sort();
     const selected=el('filter').value;
     el('filter').replaceChildren(new Option('All genres',''),...genres.map(g=>new Option(g,g)));
@@ -102,8 +192,20 @@ el('form').onsubmit=async event=>{
 };
 for(const id of ['search','filter','sort','order','limit']) el(id).addEventListener(id==='search'?'input':'change',()=>{currentPage=1;refresh();});
 for(const tab of document.querySelectorAll('.tab')) tab.onclick=()=>{activeShelf=tab.dataset.shelf;currentPage=1;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab));refresh();};
-el('fav-toggle').onclick=()=>{favoritesOnly=!favoritesOnly;el('fav-toggle').setAttribute('aria-pressed',String(favoritesOnly));render();};
-el('previous').onclick=()=>{if(currentPage>1){currentPage--;refresh();}};
-el('next').onclick=()=>{if(currentPage<totalPages){currentPage++;refresh();}};
+el('fav-toggle').onclick=()=>{favoritesOnly=!favoritesOnly;currentPage=1;el('fav-toggle').setAttribute('aria-pressed',String(favoritesOnly));render();};
 el('details-dialog').addEventListener('click',e=>{if(e.target===el('details-dialog'))el('details-dialog').close();});
 refresh();
+el('previous').onclick=()=>{
+  if(currentPage>1){
+    slideDirection='prev';
+    currentPage--;
+    render();
+  }
+};
+el('next').onclick=()=>{
+  if(currentPage<totalPages){
+    slideDirection='next';
+    currentPage++;
+    render();
+  }
+};
