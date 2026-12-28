@@ -6,7 +6,7 @@ export function validateBookBody(mode) {
       return next(new AppError(400, 'Request body must be a JSON object.'));
     }
     if (mode !== 'patch') {
-      const required = ['title', 'author', 'year', 'genre', 'status'];
+      const required = ['title', 'author', 'year', 'genre_id', 'status'];
       const missing = required.filter(field => !Object.hasOwn(req.body, field));
       if (missing.length) {
         return next(new AppError(400, 'Validation failed', missing.map(field => ({

@@ -135,8 +135,16 @@ function render() {
   el('previous').disabled = currentPage <= 1;
   el('next').disabled = currentPage >= totalPages;
 }
+async function loadGenres() {
+  const genres = await api('/api/genres');
+  const selected = el('filter').value;
+  el('filter').replaceChildren(new Option('All genres', ''), ...genres.map(g => new Option(g.name, g.name)));
+  el('filter').value = selected;
+  el('genre-select').replaceChildren(...genres.map(g => new Option(g.name, g.id)));
+}
 async function refresh() {
   try {
+    await loadGenres();
     const first = await api('/api/books?' + queryString(1, 100));
     let allBooks = first.data;
     for (let p = 2; p <= first.pagination.totalPages; p++) {
@@ -144,11 +152,6 @@ async function refresh() {
       allBooks = allBooks.concat(next.data);
     }
     currentBooks = allBooks;
-    const genres=[...new Set((await api('/api/books?limit=100')).data.map(b=>b.genre))].sort();
-    const selected=el('filter').value;
-    el('filter').replaceChildren(new Option('All genres',''),...genres.map(g=>new Option(g,g)));
-    el('filter').value=selected;
-    el('genres').replaceChildren(...genres.map(g=>new Option(g,g)));
     render();
   } catch(error) { el('notice').textContent=error.message; }
 }
@@ -168,7 +171,7 @@ async function openDetails(id) {
 function openEdit(book) {
   editingId=book.id; const form=el('form');
   el('form-title').textContent='Edit book'; el('error').textContent='';
-  for(const key of ['title','author','year','genre','status']) form.elements[key].value=book[key];
+  for(const key of ['title','author','year','genre_id','status']) form.elements[key].value=book[key];
   form.elements.favorite.checked=book.favorite;
   el('details-dialog').close(); el('add-dialog').showModal();
 }
@@ -182,7 +185,7 @@ el('open').onclick=()=>{resetForm();el('add-dialog').showModal();};
 el('cancel').onclick=()=>el('add-dialog').close();
 el('form').onsubmit=async event=>{
   event.preventDefault(); const data=new FormData(el('form'));
-  const book={title:data.get('title'),author:data.get('author'),year:Number(data.get('year')),genre:data.get('genre'),status:data.get('status'),favorite:data.get('favorite')==='on'};
+  const book={title:data.get('title'),author:data.get('author'),year:Number(data.get('year')),genre_id:Number(data.get('genre_id')),status:data.get('status'),favorite:data.get('favorite')==='on'};
   el('save').disabled=true;
   try {
     await api(editingId?'/api/books/'+editingId:'/api/books',{method:editingId?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(book)});
@@ -207,5 +210,31 @@ el('next').onclick=()=>{
     slideDirection='next';
     currentPage++;
     render();
+  }
+};
+el('external-form').onsubmit=async event=>{
+  event.preventDefault();
+  const q=el('external-query').value.trim();
+  const errEl=el('external-error');
+  const resEl=el('external-results');
+  errEl.textContent='';
+  resEl.replaceChildren();
+  el('external-btn').disabled=true;
+  try {
+    const items=await api('/api/external?query='+encodeURIComponent(q));
+    resEl.replaceChildren(...items.map(item=>{
+      const card=document.createElement('div');
+      card.className='external-item';
+      const title=document.createElement('strong');
+      title.textContent=item.title;
+      const meta=document.createElement('span');
+      meta.textContent=`${item.author} · ${item.year ?? 'n/a'} · ${item.editions} editions`;
+      card.append(title,meta);
+      return card;
+    }));
+  } catch(error) {
+    errEl.textContent=error.message;
+  } finally {
+    el('external-btn').disabled=false;
   }
 };

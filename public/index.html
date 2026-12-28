@@ -55,6 +55,20 @@
       <div class="actions pagination"><button id="previous" type="button">Previous</button><span
           id="page-info"></span><button id="next" type="button">Next</button></div>
     </section>
+    <section class="external-box" aria-label="Discover books">
+      <div class="external-header">
+        <div>
+          <h2>Discover books</h2>
+          <p class="subtitle">Search Open Library via the server API.</p>
+        </div>
+        <form id="external-form" class="external-form">
+          <input id="external-query" type="search" placeholder="e.g. hobbit">
+          <button type="submit" id="external-btn">Search Open Library</button>
+        </form>
+      </div>
+      <p id="external-error" role="alert"></p>
+      <div id="external-results" class="external-results"></div>
+    </section>
   </main>
   <dialog id="add-dialog">
     <form id="form">
@@ -62,7 +76,7 @@
       <label>Title<input name="title" required maxlength="200"></label>
       <label>Author<input name="author" required maxlength="200"></label>
       <label>Publication year<input type="number" name="year" min="1" max="9999" required></label>
-      <label>Genre<input name="genre" list="genres" required maxlength="200"></label><datalist id="genres"></datalist>
+      <label>Genre<select name="genre_id" id="genre-select" required></select></label>
       <label>Reading status<select name="status">
           <option value="toread">To read</option>
           <option value="reading">Reading</option>

@@ -648,3 +648,62 @@ form label {
     min-height: 158px;
   }
 }
+
+
+/* External API block */
+.external-box {
+  margin-top: 40px;
+  padding: 22px;
+  background: #fffdf7;
+  border: 1px solid #d4d4c6;
+  border-radius: 10px;
+}
+
+.external-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.external-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#external-error {
+  color: #983b29;
+  font-size: 0.9rem;
+  margin: 12px 0 0;
+}
+
+#external-error:empty {
+  display: none;
+}
+
+.external-results {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.external-results:empty {
+  display: none;
+}
+
+.external-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: #faf8f1;
+  border: 1px solid #d4d4c6;
+  border-radius: 6px;
+}
+
+.external-item span {
+  font-size: 0.85rem;
+  color: #4a544b;
+}
