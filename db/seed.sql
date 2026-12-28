@@ -1,0 +1,32 @@
+INSERT INTO genres (name) VALUES
+  ('Classics'),
+  ('Dystopian'),
+  ('Fantasy'),
+  ('Fiction'),
+  ('Memoir'),
+  ('Nature'),
+  ('Non-fiction'),
+  ('Science fiction'),
+  ('Thriller');
+
+INSERT INTO books (title, author, year, genre_id, status, favorite) VALUES
+  ('The Left Hand of Darkness', 'Ursula K. Le Guin', 1969, 8, 'reading', TRUE),
+  ('The Book of Dust: La Belle Sauvage', 'Philip Pullman', 2017, 3, 'toread', FALSE),
+  ('The Living Mountain', 'Nan Shepherd', 1977, 6, 'finished', TRUE),
+  ('A Wizard of Earthsea', 'Ursula K. Le Guin', 1968, 3, 'finished', TRUE),
+  ('Dune', 'Frank Herbert', 1965, 8, 'toread', FALSE),
+  ('Pride and Prejudice', 'Jane Austen', 1813, 1, 'finished', FALSE),
+  ('The Hobbit', 'J. R. R. Tolkien', 1937, 3, 'finished', TRUE),
+  ('Atomic Habits', 'James Clear', 2018, 7, 'reading', FALSE),
+  ('1984', 'George Orwell', 1949, 2, 'finished', FALSE),
+  ('To Kill a Mockingbird', 'Harper Lee', 1960, 1, 'toread', FALSE),
+  ('The Great Gatsby', 'F. Scott Fitzgerald', 1925, 1, 'reading', FALSE),
+  ('The Name of the Wind', 'Patrick Rothfuss', 2007, 3, 'toread', TRUE),
+  ('The Martian', 'Andy Weir', 2011, 8, 'finished', FALSE),
+  ('Educated', 'Tara Westover', 2018, 5, 'reading', FALSE),
+  ('Sapiens', 'Yuval Noah Harari', 2011, 7, 'toread', TRUE),
+  ('The Silent Patient', 'Alex Michaelides', 2019, 9, 'finished', FALSE),
+  ('Never Let Me Go', 'Kazuo Ishiguro', 2005, 8, 'toread', FALSE),
+  ('The Alchemist', 'Paulo Coelho', 1988, 4, 'finished', TRUE),
+  ('Circe', 'Madeline Miller', 2018, 3, 'reading', FALSE),
+  ('The Road', 'Cormac McCarthy', 2006, 2, 'toread', FALSE);
